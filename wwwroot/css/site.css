@@ -1,0 +1,789 @@
+/* ============ Clear Liquid Glass: sirf Login / Register ============ */
+
+* {
+    box-sizing: border-box;
+}
+
+/* ---------- Page: sirf wahi page jis mein .auth-card ho ---------- */
+body:has(.auth-card) {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #1b1340 0%, #0b2a4a 50%, #123b3a 100%);
+    background-attachment: fixed;
+}
+
+    /* Peeche chalte hue rang */
+    body:has(.auth-card)::before,
+    body:has(.auth-card)::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    body:has(.auth-card)::before {
+        width: 46vmax;
+        height: 46vmax;
+        top: -14vmax;
+        left: -10vmax;
+        background: radial-gradient(circle at 30% 30%, #ff6b3d, #ff2e93 60%, transparent 72%);
+        animation: drift-a 18s ease-in-out infinite alternate;
+    }
+
+    body:has(.auth-card)::after {
+        width: 52vmax;
+        height: 52vmax;
+        bottom: -18vmax;
+        right: -12vmax;
+        background: radial-gradient(circle at 60% 40%, #0a84ff, #30d158 65%, transparent 74%);
+        animation: drift-b 22s ease-in-out infinite alternate;
+    }
+
+@keyframes drift-a {
+    to {
+        transform: translate(14vmax, 10vmax) scale(1.15);
+    }
+}
+
+@keyframes drift-b {
+    to {
+        transform: translate(-12vmax, -8vmax) scale(1.1);
+    }
+}
+
+/* ---------- Header / Footer (layout ke) ---------- */
+body:has(.auth-card) header,
+body:has(.auth-card) footer {
+    position: relative;
+    z-index: 2;
+}
+
+    body:has(.auth-card) header .navbar {
+        background: rgba(255, 255, 255, 0.08) !important;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+        body:has(.auth-card) header .navbar a,
+        body:has(.auth-card) header .navbar .nav-link,
+        body:has(.auth-card) header .navbar-brand {
+            color: #fff !important;
+        }
+
+body:has(.auth-card) footer {
+    color: rgba(255, 255, 255, 0.75) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+    body:has(.auth-card) footer a {
+        color: #fff;
+    }
+
+/* ---------- Card ko beech mein rakhna ---------- */
+body:has(.auth-card) > .container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+    body:has(.auth-card) > .container main {
+        width: 100%;
+    }
+
+/* ---------- Glass card ---------- */
+.auth-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 40px 36px 34px;
+    color: #fff;
+    border-radius: 36px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(10px) saturate(170%) brightness(1.08);
+    backdrop-filter: blur(10px) saturate(170%) brightness(1.08);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -1.5px 0 rgba(255, 255, 255, 0.18), inset 1.5px 0 0 rgba(255, 255, 255, 0.25), inset -1.5px 0 0 rgba(255, 255, 255, 0.12), inset 0 0 40px rgba(255, 255, 255, 0.06);
+    animation: glass-in 0.6s cubic-bezier(.2, .9, .3, 1);
+}
+
+    /* Register: chauda card */
+    .auth-card:has(input[name="ConfirmPassword"]) {
+        max-width: 620px;
+    }
+
+    /* Tirchi roshni ki lakeer */
+    .auth-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(120deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.06) 28%, transparent 45%), radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.18), transparent 60%);
+        pointer-events: none;
+    }
+
+    /* Neeche ki halki chamak */
+    .auth-card::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        bottom: 0;
+        height: 40%;
+        background: radial-gradient(60% 100% at 50% 100%, rgba(255,255,255,.14), transparent 70%);
+        pointer-events: none;
+    }
+
+    .auth-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+@keyframes glass-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin: 0 0 26px;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Form layout ---------- */
+.auth-card form {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+}
+
+    .auth-card form:has(input[name="ConfirmPassword"]) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .auth-card form > .validation-summary-valid,
+    .auth-card form > .validation-summary-errors,
+    .auth-card form > p,
+    .auth-card form > .form-group:has(button) {
+        grid-column: 1 / -1;
+    }
+
+.auth-card .form-group {
+    margin-bottom: 8px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 0 0 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Inputs ---------- */
+.auth-card .form-control {
+    width: 100%;
+    height: 50px;
+    padding: 0 20px;
+    color: #fff;
+    font-size: 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+    .auth-card .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.65);
+    }
+
+    .auth-card .form-control:focus {
+        outline: none;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.75);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 0 4px rgba(255, 255, 255, 0.18);
+    }
+
+    .auth-card .form-control:-webkit-autofill {
+        -webkit-text-fill-color: #fff;
+        transition: background-color 9999s ease-out;
+        box-shadow: inset 0 0 0 1000px rgba(255, 255, 255, 0.12);
+    }
+
+/* ---------- Button ---------- */
+.auth-card .btn-primary {
+    width: 100%;
+    height: 50px;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.10));
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform .15s, background .2s, box-shadow .2s;
+}
+
+    .auth-card .btn-primary:hover {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.16));
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26), inset 0 1.5px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .auth-card .btn-primary:active {
+        transform: scale(0.98);
+    }
+
+    .auth-card .btn-primary:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+
+/* ---------- Text & links ---------- */
+.auth-card p {
+    margin: 20px 0 0;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.92;
+}
+
+    /* Register / Login link: glass pill */
+    .auth-card p a {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 6px 18px;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.08));
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2), inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        transition: transform .15s, background .2s;
+    }
+
+        .auth-card p a:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14));
+        }
+
+        .auth-card p a:active {
+            transform: scale(0.97);
+        }
+
+        .auth-card p a:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+/* ---------- Messages ---------- */
+.auth-card .text-danger {
+    display: block;
+    margin: 4px 0 0 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffc2c2 !important;
+}
+
+.auth-card .text-success {
+    margin-bottom: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #b6ffd0 !important;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .auth-card form:has(input[name="ConfirmPassword"]) {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-card {
+        margin: 24px 16px;
+        padding: 30px 20px 24px;
+        border-radius: 30px;
+    }
+
+        .auth-card h2 {
+            font-size: 26px;
+        }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(.auth-card)::before,
+    body:has(.auth-card)::after,
+    .auth-card {
+        animation: none;
+    }
+}
+
+body:has(.auth-card) header,
+body:has(.auth-card) footer {
+    display: none;
+}
+
+/* ================= Glass Dashboard (dark + light) ================= */
+
+/* ----- Dark (default) ----- */
+body:has(.dash) {
+    --bg: linear-gradient(135deg, #1b1340 0%, #0b2a4a 50%, #123b3a 100%);
+    --text: #fff;
+    --glass: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.28);
+    --glass-hi: rgba(255, 255, 255, 0.6);
+    --glass-lo: rgba(255, 255, 255, 0.15);
+    --shadow: rgba(0, 0, 0, 0.25);
+    --hover: rgba(255, 255, 255, 0.14);
+    --pill-top: rgba(255, 255, 255, 0.30);
+    --pill-bottom: rgba(255, 255, 255, 0.08);
+    --blob-opacity: 1;
+}
+
+/* ----- Light ----- */
+html[data-theme="light"] body:has(.dash) {
+    --bg: linear-gradient(135deg, #eef1ff 0%, #e3f1ff 50%, #e6fbf3 100%);
+    --text: #14142b;
+    --glass: rgba(255, 255, 255, 0.38);
+    --glass-border: rgba(255, 255, 255, 0.85);
+    --glass-hi: rgba(255, 255, 255, 1);
+    --glass-lo: rgba(255, 255, 255, 0.5);
+    --shadow: rgba(60, 70, 140, 0.20);
+    --hover: rgba(255, 255, 255, 0.6);
+    --pill-top: rgba(255, 255, 255, 0.85);
+    --pill-bottom: rgba(255, 255, 255, 0.35);
+    --blob-opacity: 0.8;
+}
+
+body:has(.dash) {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+    /* Peeche chalte hue rang */
+    body:has(.dash)::before,
+    body:has(.dash)::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: var(--blob-opacity);
+    }
+
+    body:has(.dash)::before {
+        width: 46vmax;
+        height: 46vmax;
+        top: -14vmax;
+        left: -10vmax;
+        background: radial-gradient(circle at 30% 30%, #ff6b3d, #ff2e93 60%, transparent 72%);
+        animation: drift-a 18s ease-in-out infinite alternate;
+    }
+
+    body:has(.dash)::after {
+        width: 52vmax;
+        height: 52vmax;
+        bottom: -18vmax;
+        right: -12vmax;
+        background: radial-gradient(circle at 60% 40%, #0a84ff, #30d158 65%, transparent 74%);
+        animation: drift-b 22s ease-in-out infinite alternate;
+    }
+
+    /* Layout ka apna header/footer na dikhe */
+    body:has(.dash) > header,
+    body:has(.dash) > footer {
+        display: none;
+    }
+
+.dash {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 0;
+}
+
+/* Glass surface */
+.dash-bar,
+.dash-card,
+.dash-foot {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(10px) saturate(170%) brightness(1.08);
+    backdrop-filter: blur(10px) saturate(170%) brightness(1.08);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 18px 44px var(--shadow), inset 0 1.5px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo);
+}
+
+.dash-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px;
+    border-radius: 999px;
+}
+
+.dash-logo {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+}
+
+.dash-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .dash-nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        transition: background .2s;
+    }
+
+        .dash-nav a:hover {
+            background: var(--hover);
+        }
+
+    /* Logout pill */
+    .dash-nav button.dash-pill {
+        color: var(--text);
+        font: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--glass-border);
+        background: linear-gradient(180deg, var(--pill-top), var(--pill-bottom));
+        box-shadow: inset 0 1.5px 0 var(--glass-hi);
+        cursor: pointer;
+        transition: background .2s;
+    }
+
+        .dash-nav button.dash-pill:hover {
+            background: var(--hover);
+        }
+
+/* Theme toggle button */
+.dash-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    color: var(--text);
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, var(--pill-top), var(--pill-bottom));
+    box-shadow: inset 0 1.5px 0 var(--glass-hi);
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+    .dash-icon:hover {
+        transform: rotate(18deg) scale(1.06);
+        background: var(--hover);
+    }
+
+    .dash-icon:active {
+        transform: scale(.94);
+    }
+
+    .dash-icon svg {
+        grid-area: 1 / 1;
+    }
+
+/* Dark mein sooraj dikhao (light par jane ke liye), light mein chaand */
+.icon-moon {
+    display: none;
+}
+
+html[data-theme="light"] .icon-sun {
+    display: none;
+}
+
+html[data-theme="light"] .icon-moon {
+    display: block;
+}
+
+.dash-main {
+    flex: 1;
+}
+
+    .dash-main h1 {
+        margin: 10px 0 4px;
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+.dash-sub {
+    margin: 0 0 24px;
+    opacity: 0.8;
+}
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.dash-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-radius: 28px;
+}
+
+    .dash-card span {
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0.75;
+    }
+
+    .dash-card strong {
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+.dash-foot {
+    padding: 14px 22px;
+    text-align: center;
+    font-size: 13px;
+    border-radius: 999px;
+    opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+    .dash-bar {
+        flex-direction: column;
+        gap: 8px;
+        border-radius: 28px;
+    }
+}
+
+/* ----- Page ki animations ----- */
+@keyframes dash-down {
+    from {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes dash-up {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes dash-fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.dash-bar {
+    animation: dash-down .6s cubic-bezier(.2, .9, .3, 1) both;
+}
+
+.dash-main h1 {
+    animation: dash-fade .6s .15s ease-out both;
+}
+
+.dash-sub {
+    animation: dash-fade .6s .25s ease-out both;
+}
+
+.dash-card {
+    animation: dash-up .6s cubic-bezier(.2, .9, .3, 1) both;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+    .dash-card:nth-child(1) {
+        animation-delay: .30s;
+    }
+
+    .dash-card:nth-child(2) {
+        animation-delay: .40s;
+    }
+
+    .dash-card:nth-child(3) {
+        animation-delay: .50s;
+    }
+
+    .dash-card:nth-child(4) {
+        animation-delay: .60s;
+    }
+
+    .dash-card:hover {
+        transform: translateY(-6px);
+        background: var(--hover);
+        box-shadow: 0 26px 56px var(--shadow), inset 0 1.5px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo);
+    }
+
+.dash-foot {
+    animation: dash-fade .6s .75s ease-out both;
+}
+
+/* ----- Theme badalte waqt rangeen band ----- */
+.dash-sweep {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 44vh;
+    pointer-events: none;
+    view-transition-name: sweep-band;
+    background: linear-gradient(to bottom, transparent 0%, var(--b1) 30%, var(--b2) 55%, var(--b3) 78%, var(--b4) 94%, var(--b5) 100%);
+    box-shadow: 0 8px 36px var(--b4);
+}
+
+/* Dark ki taraf: indigo, purple, red, orange */
+html[data-sweep="dark"] {
+    --b1: #3b2fd6;
+    --b2: #8a3ffc;
+    --b3: #ff3d5a;
+    --b4: #ff8a3d;
+    --b5: #ffe9cf;
+}
+/* Light ki taraf: indigo, blue, cyan, teal */
+html[data-sweep="light"] {
+    --b1: #4338ff;
+    --b2: #2f7bff;
+    --b3: #19c8ff;
+    --b4: #19e0c4;
+    --b5: #dffff7;
+}
+
+/* Browser ki default cross-fade band, taake apni animation chale */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(sweep-band) {
+    display: none;
+}
+
+::view-transition-new(sweep-band) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* ================= Liquid-glass jaisa hover ================= */
+
+/* Purane hover rules band (JS ab scale sambhalta hai) */
+.dash-card:hover,
+.dash-icon:hover,
+.dash-icon:active {
+    transform: none !important;
+}
+
+.dash-lit {
+    position: relative;
+    --mx: 50%;
+    --my: 50%;
+    --lit: 0;
+    --r: 150px;
+}
+
+    /* Roshni jo pointer ki jagah se jagti hai */
+    .dash-lit::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: var(--lit);
+        background: radial-gradient(var(--r) circle at var(--mx) var(--my), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.10) 45%, transparent 72%);
+    }
+
+    /* Andar ka content roshni ke upar rahe */
+    .dash-lit > * {
+        position: relative;
+        z-index: 1;
+    }
+
+/* Hover par kinara thora chamakta hai */
+.dash-lit {
+    transition: border-color .25s;
+}
+
+    .dash-lit:hover {
+        border-color: rgba(255, 255, 255, 0.9);
+    }
+
+/* Theme button ka icon thora ghoomta hai */
+.dash-icon svg {
+    transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.dash-icon:hover svg {
+    transform: rotate(24deg);
+}
