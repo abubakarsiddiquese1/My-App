@@ -1,0 +1,51 @@
+﻿@model List<My_App.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="dash">
+    <partial name="_DashBar" />
+
+    <main class="dash-main">
+        <div class="dash-head">
+            <div>
+                <h1>Products</h1>
+                <p class="dash-sub">@Model.Count product(s)</p>
+            </div>
+            <a asp-action="Create" class="dash-btn dash-pill">+ Add Product</a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <p class="dash-ok">@TempData["Success"]</p>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="dash-card"><h3>Abhi koi product nahi hai</h3><p>Upar "Add Product" dabayein.</p></div>
+        }
+        else
+        {
+            <div class="dash-grid">
+                @foreach (var p in Model)
+                {
+                    <div class="dash-card">
+                        <small>ID: @p.ProductId</small>
+                        <h3>@p.ProductName</h3>
+                        <p>@(string.IsNullOrWhiteSpace(p.Description) ? "No description" : p.Description)</p>
+                        <ul class="var-list">
+                            @foreach (var v in p.Variations)
+                            {
+                                <li>@v.VariationName: @v.VariationValue · $@v.Price.ToString("0.00") · stock @v.Stock</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        }
+    </main>
+
+    <footer class="dash-foot">&copy; @DateTime.Now.Year My App. All rights reserved.</footer>
+</div>
+
+<script src="~/js/dashboard.js" asp-append-version="true"></script>
