@@ -1,0 +1,72 @@
+﻿@model My_App.Models.Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="dash">
+    <partial name="_DashBar" />
+
+    <main class="dash-main">
+        <h1>Edit Product</h1>
+        <p class="dash-sub">ID: @Model.ProductId</p>
+
+        <form asp-action="Edit" asp-route-id="@Model.ProductId" method="post" class="dash-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ProductId" />
+
+            <div class="grid2">
+                <div class="full">
+                    <label asp-for="ProductName">Product Name</label>
+                    <input asp-for="ProductName" class="form-control" />
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+
+                <div class="full">
+                    <label asp-for="Description">Description</label>
+                    <textarea asp-for="Description" class="form-control"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+
+            @for (int i = 0; i < Model.Variations.Count; i++)
+            {
+                <h2>Variation @(i + 1)</h2>
+
+                <input type="hidden" asp-for="Variations[i].VariationId" />
+                <input type="hidden" asp-for="Variations[i].ProductId" />
+
+                <div class="grid2">
+                    <div>
+                        <label asp-for="Variations[i].VariationName">Variation Name</label>
+                        <input asp-for="Variations[i].VariationName" class="form-control" />
+                        <span asp-validation-for="Variations[i].VariationName" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Variations[i].VariationValue">Variation Value</label>
+                        <input asp-for="Variations[i].VariationValue" class="form-control" />
+                        <span asp-validation-for="Variations[i].VariationValue" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Variations[i].Price">Price</label>
+                        <input asp-for="Variations[i].Price" class="form-control" />
+                        <span asp-validation-for="Variations[i].Price" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Variations[i].Stock">Stock</label>
+                        <input asp-for="Variations[i].Stock" class="form-control" />
+                        <span asp-validation-for="Variations[i].Stock" class="text-danger"></span>
+                    </div>
+                </div>
+            }
+
+            <div class="form-actions">
+                <button type="submit" class="dash-btn dash-pill">Save Changes</button>
+                <a asp-action="Index" class="dash-btn">Cancel</a>
+            </div>
+        </form>
+    </main>
+
+    <footer class="dash-foot">&copy; @DateTime.Now.Year My App. All rights reserved.</footer>
+</div>
+
+<script src="~/js/dashboard.js" asp-append-version="true"></script>

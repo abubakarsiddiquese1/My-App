@@ -39,6 +39,15 @@
                                 <li>@v.VariationName: @v.VariationValue · $@v.Price.ToString("0.00") · stock @v.Stock</li>
                             }
                         </ul>
+
+                        <div class="card-actions">
+                            <a asp-action="Edit" asp-route-id="@p.ProductId" class="dash-btn">Edit</a>
+
+                            <form asp-action="Delete" asp-route-id="@p.ProductId" method="post"
+                                  onsubmit="return confirm('Kya aap yeh product delete karna chahte hain?');" style="margin:0">
+                                <button type="submit" class="dash-btn danger">Delete</button>
+                            </form>
+                        </div>
                     </div>
                 }
             </div>

@@ -930,3 +930,23 @@ html[data-sweep="light"] {
         grid-template-columns: 1fr;
     }
 }
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+    .card-actions .dash-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+.dash-btn.danger {
+    color: #ff6b6b;
+    border-color: rgba(255, 107, 107, 0.5);
+}
+
+    .dash-btn.danger:hover {
+        background: rgba(255, 107, 107, 0.18);
+    }
