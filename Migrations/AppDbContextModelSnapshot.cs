@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215133653_InitialCreate";
+    public override string LastMigrationId => "20261219071239_AddProducts";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -25,6 +25,62 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("My_App.Models.Product", b =>
+            {
+                var productId = b.Property<int>("ProductId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(productId);
+
+                b.Property<string>("Description")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<string>("ProductName")
+                    .IsRequired()
+                    .HasMaxLength(150)
+                    .HasColumnType("nvarchar(150)");
+
+                b.HasKey("ProductId");
+
+                b.ToTable("Products");
+            });
+
+        modelBuilder.Entity("My_App.Models.ProductVariation", b =>
+            {
+                var variationId = b.Property<int>("VariationId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(variationId);
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("int");
+
+                b.Property<int>("Stock")
+                    .HasColumnType("int");
+
+                b.Property<string>("VariationName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.Property<string>("VariationValue")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.HasKey("VariationId");
+
+                b.HasIndex("ProductId");
+
+                b.ToTable("ProductVariations");
+            });
 
         modelBuilder.Entity("My_App.Models.User", b =>
             {
@@ -49,6 +105,22 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("My_App.Models.ProductVariation", b =>
+            {
+                b.HasOne("My_App.Models.Product", "Product")
+                    .WithMany("Variations")
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Product");
+            });
+
+        modelBuilder.Entity("My_App.Models.Product", b =>
+            {
+                b.Navigation("Variations");
             });
 #pragma warning restore 612, 618
     }
