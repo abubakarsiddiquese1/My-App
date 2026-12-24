@@ -1,0 +1,37 @@
+﻿@model List<My_App.Dto.UserEditDto>
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="dash">
+    <partial name="_DashBar" />
+
+    <main class="dash-main">
+        <h1>Users</h1>
+        <p class="dash-sub">@Model.Count user(s)</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <p class="dash-ok">@TempData["Success"]</p>
+        }
+
+        <div class="dash-grid">
+            @foreach (var u in Model)
+            {
+                <div class="dash-card">
+                    <h3>@u.Name</h3>
+                    <p>@u.Email</p>
+                    <div class="card-actions">
+                        <a asp-action="Edit" asp-route-id="@u.Id" class="dash-btn">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@u.Id" method="post" style="margin:0"
+                              onsubmit="return confirm('Kya aap yeh user delete karna chahte hain?');">
+                            <button type="submit" class="dash-btn danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </main>
+</div>
+
+<script src="~/js/dashboard.js" asp-append-version="true"></script>
